@@ -1,0 +1,700 @@
+/* ============================================================
+   我们的世界 — 全局样式
+   移动端优先 · 活泼明快风
+   ============================================================ */
+
+/* ---------- CSS 变量 ---------- */
+:root {
+  --color-primary: #FF6B6B;
+  --color-secondary: #4ECDC4;
+  --color-accent: #FFE66D;
+  --color-text: #2D3436;
+  --color-text-light: #636E72;
+  --color-bg: #FFF8F0;
+  --color-white: #FFFFFF;
+  --color-shadow: rgba(0, 0, 0, 0.08);
+  --color-overlay: rgba(0, 0, 0, 0.4);
+
+  --panel-height: 55vh;
+  --header-height: 52px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+
+  --transition-panel: 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  --transition-fast: 0.2s ease;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  color: var(--color-text);
+  background: #000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ---------- 地图容器 ---------- */
+#map {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Leaflet 控件样式覆盖 */
+.leaflet-control-attribution {
+  display: none !important;
+}
+
+/* ---------- 顶部标题栏 ---------- */
+#header-bar {
+  position: fixed;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  box-shadow: 0 2px 12px var(--color-shadow);
+  pointer-events: none;
+}
+
+.header-icon {
+  font-size: 20px;
+}
+
+.header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 0.5px;
+}
+
+/* ---------- 缩放按钮 ---------- */
+#zoom-controls {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 2px 12px var(--color-shadow);
+}
+
+#zoom-controls button {
+  width: 40px;
+  height: 40px;
+  background: var(--color-white);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+}
+
+#zoom-controls button:active {
+  background: #F0F0F0;
+}
+
+/* ---------- 复位按钮 ---------- */
+#btn-reset {
+  position: fixed;
+  left: 16px;
+  bottom: calc(var(--safe-bottom) + 24px);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 2px 16px var(--color-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#btn-reset:active {
+  transform: scale(0.92);
+  box-shadow: 0 1px 8px var(--color-shadow);
+}
+
+/* ---------- 音乐按钮 ---------- */
+#btn-music {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--safe-bottom) + 24px);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  box-shadow: 0 4px 16px rgba(255, 107, 107, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+#btn-music:active {
+  transform: scale(0.92);
+}
+
+#btn-music.playing .music-icon {
+  animation: musicSpin 3s linear infinite;
+}
+
+#btn-music.paused {
+  background: #B2BEC3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes musicSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 地图提示 ---------- */
+#map-hint {
+  position: fixed;
+  bottom: calc(var(--safe-bottom) + 80px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.72);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  white-space: nowrap;
+}
+
+@keyframes hintFade {
+  0%, 60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- 底部内容面板 ---------- */
+.panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--panel-height);
+  background: var(--color-white);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+  transform: translateY(calc(100% + 20px));
+  transition: transform var(--transition-panel);
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.panel.open {
+  transform: translateY(0);
+}
+
+/* 面板拖动手柄 */
+.panel-handle {
+  width: 36px;
+  height: 5px;
+  background: #DADADA;
+  border-radius: 3px;
+  margin: 12px auto 4px;
+  flex-shrink: 0;
+}
+
+/* 面板内容滚动区 */
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 20px calc(var(--safe-bottom) + 20px);
+  -webkit-overflow-scrolling: touch;
+}
+
+.panel-content::-webkit-scrollbar {
+  width: 0;
+}
+
+/* 面板标题 */
+.panel-header {
+  text-align: center;
+  padding: 8px 0 16px;
+}
+
+.panel-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.panel-subtitle {
+  font-size: 14px;
+  color: var(--color-text-light);
+  margin-bottom: 2px;
+}
+
+.panel-date {
+  font-size: 12px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* ---------- 面板内视频区 ---------- */
+.panel-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #F5F5F5;
+  margin-bottom: 16px;
+}
+
+.video-poster {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FFEAA7 0%, #FDCB6E 25%, #E17055 50%, #D63031 75%, #FDCB6E 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: none;
+  border-radius: 50%;
+  transition: transform var(--transition-fast);
+  z-index: 2;
+}
+
+.video-play-btn:active {
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+.panel-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* ---------- 面板内照片轮播 ---------- */
+.panel-gallery {
+  margin-bottom: 8px;
+}
+
+.gallery-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+.photo-swiper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.photo-swiper .swiper-wrapper {
+  display: flex;
+}
+
+.photo-swiper .swiper-slide {
+  width: 72vw;
+  max-width: 260px;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 2px 12px var(--color-shadow);
+  transition: transform 0.2s ease;
+}
+
+.photo-swiper .swiper-slide:active {
+  transform: scale(0.96);
+}
+
+.photo-swiper .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.swiper-scrollbar {
+  margin-top: 12px;
+  height: 3px;
+  background: #F0F0F0;
+  border-radius: 2px;
+  position: relative;
+}
+
+.swiper-scrollbar .swiper-scrollbar-drag {
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+/* ---------- 面板遮罩 ---------- */
+.panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-panel);
+}
+
+.panel-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- 自定义地图标记（时间线三态） ---------- */
+.custom-marker {
+  background: none !important;
+  border: none !important;
+  pointer-events: auto;
+}
+
+/* 通用标记容器 */
+.marker-inner {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* --- 当前该看的（大、亮、脉冲） --- */
+.marker-current .marker-inner {
+  background: var(--color-primary);
+  box-shadow: 0 6px 24px rgba(255, 107, 107, 0.5), 0 0 0 8px rgba(255, 107, 107, 0.12);
+  animation: markerGlow 1.5s ease-in-out infinite;
+  z-index: 10;
+}
+
+@keyframes markerGlow {
+  0%, 100% {
+    box-shadow: 0 6px 24px rgba(255, 107, 107, 0.5), 0 0 0 8px rgba(255, 107, 107, 0.12);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 8px 36px rgba(255, 107, 107, 0.7), 0 0 0 18px rgba(255, 107, 107, 0.04);
+    transform: scale(1.08);
+  }
+}
+
+/* --- 已看过的（小、浅） --- */
+.marker-visited .marker-inner {
+  background: #E8D5D5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* --- 未来的（小、浅、爱心） --- */
+.marker-future .marker-inner {
+  background: #F5C0C0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 地标标记（西安）的三态 */
+.pin-marker .pin-marker-inner {
+  border-radius: 50% 50% 50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.pin-current .pin-marker-inner {
+  background: var(--color-secondary);
+  box-shadow: 0 4px 18px rgba(78, 205, 196, 0.5), 0 0 0 6px rgba(78, 205, 196, 0.1);
+  animation: pinGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes pinGlow {
+  0%, 100% {
+    box-shadow: 0 4px 18px rgba(78, 205, 196, 0.5), 0 0 0 6px rgba(78, 205, 196, 0.1);
+  }
+  50% {
+    box-shadow: 0 6px 28px rgba(78, 205, 196, 0.7), 0 0 0 14px rgba(78, 205, 196, 0.04);
+  }
+}
+
+.pin-visited .pin-marker-inner {
+  background: #C5DFDC;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+}
+
+.pin-future .pin-marker-inner {
+  background: #C5E8E5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.pin-icon-text {
+  display: block;
+}
+
+/* 西安城市标记 */
+.xian-city-marker {
+  background: none !important;
+  border: none !important;
+}
+.xian-city-inner {
+  background: rgba(255,255,255,0.92);
+  border-radius: 14px;
+  padding: 3px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.xian-label {
+  color: var(--color-text);
+  font-size: 11px;
+}
+
+/* 下一站投票标记（金色星标） */
+.marker-nextstop {
+  background: none !important;
+  border: none !important;
+}
+.nextstop-inner {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  box-shadow: 0 4px 18px rgba(255, 165, 0, 0.55), 0 0 0 6px rgba(255, 215, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: nextstopPulse 2s ease-in-out infinite;
+}
+@keyframes nextstopPulse {
+  0%, 100% {
+    box-shadow: 0 4px 18px rgba(255, 165, 0, 0.55), 0 0 0 6px rgba(255, 215, 0, 0.15);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 6px 28px rgba(255, 165, 0, 0.75), 0 0 0 14px rgba(255, 215, 0, 0.05);
+    transform: scale(1.08);
+  }
+}
+
+/* ---------- 全屏 Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: calc(var(--safe-bottom) + 16px);
+  right: 16px;
+  z-index: 210;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.lightbox-counter {
+  position: fixed;
+  top: calc(var(--safe-bottom) + 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 210;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lightbox-swiper {
+  width: 100vw;
+  height: 100vh;
+}
+
+.lightbox-swiper .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-swiper .swiper-slide img {
+  max-width: 95vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.lightbox-pagination {
+  position: fixed;
+  bottom: calc(var(--safe-bottom) + 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 210;
+}
+
+/* ---------- 标记提示框 ---------- */
+.marker-tooltip {
+  background: rgba(0, 0, 0, 0.75) !important;
+  border: none !important;
+  border-radius: 6px !important;
+  color: white !important;
+  font-size: 13px !important;
+  padding: 4px 10px !important;
+  font-family: -apple-system, 'PingFang SC', sans-serif !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+.marker-tooltip::before {
+  border-top-color: rgba(0, 0, 0, 0.75) !important;
+}
+
+/* ---------- 加载状态（面板切换时） ---------- */
+.panel-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: var(--color-text-light);
+  font-size: 14px;
+  gap: 8px;
+}
+
+.panel-loading::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid #E0E0E0;
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 响应式微调 ---------- */
+@media (min-width: 768px) {
+  .panel {
+    left: 50%;
+    transform: translate(-50%, calc(100% + 20px));
+    max-width: 480px;
+    border-radius: var(--radius-xl);
+  }
+
+  .panel.open {
+    transform: translate(-50%, 0);
+  }
+
+  #header-bar {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 400px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .panel {
+    height: 75vh;
+  }
+}

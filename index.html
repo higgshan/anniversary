@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Open Graph (微信分享卡片) -->
+  <meta property="og:title" content="我们的世界">
+  <meta property="og:description" content="一起走过的每一步，都是最美的风景">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/posters/cover.jpg">
+
+  <title>我们的世界</title>
+
+  <!-- Leaflet CSS（BootCDN 国内源） -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+  <!-- 自定义样式 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== 顶部标题栏 ===== -->
+  <header id="header-bar">
+    <span class="header-icon">💝</span>
+    <span class="header-title">我们的世界</span>
+  </header>
+
+  <!-- ===== 地图容器 ===== -->
+  <div id="map"></div>
+
+  <!-- ===== 缩放按钮 ===== -->
+  <div id="zoom-controls">
+    <button id="btn-zoom-in" aria-label="放大">+</button>
+    <button id="btn-zoom-out" aria-label="缩小">−</button>
+  </div>
+
+  <!-- ===== 复位按钮 ===== -->
+  <button id="btn-reset" aria-label="全景视图">
+    <span class="reset-icon">🏠</span>
+  </button>
+
+  <!-- ===== 音乐按钮 ===== -->
+  <button id="btn-music" aria-label="背景音乐">
+    <svg class="music-icon" viewBox="0 0 24 24" width="24" height="24">
+      <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" fill="currentColor"/>
+    </svg>
+  </button>
+
+  <!-- ===== 地图图例提示 ===== -->
+  <div id="map-hint">
+    <span>👆 捏合缩放 · 点击标记查看回忆</span>
+  </div>
+
+  <!-- ===== 底部内容面板 ===== -->
+  <div id="panel" class="panel" aria-hidden="true">
+    <div class="panel-handle"></div>
+
+    <div class="panel-content">
+      <!-- 标题区 -->
+      <div class="panel-header">
+        <h2 class="panel-title" id="panel-title"></h2>
+        <p class="panel-subtitle" id="panel-subtitle"></p>
+        <p class="panel-date" id="panel-date"></p>
+      </div>
+
+      <!-- 视频区 -->
+      <div class="panel-video" id="panel-video-wrapper">
+        <div class="video-poster" id="video-poster">
+          <div class="video-placeholder"></div>
+          <button class="video-play-btn" id="video-play-btn" aria-label="播放视频">
+            <svg viewBox="0 0 24 24" width="48" height="48">
+              <circle cx="12" cy="12" r="12" fill="rgba(255,107,107,0.85)"/>
+              <polygon points="10,8 16,12 10,16" fill="white"/>
+            </svg>
+          </button>
+        </div>
+        <video
+          id="panel-video"
+          playsinline
+          webkit-playsinline
+          x5-video-player-type="h5"
+          x5-video-player-fullscreen="true"
+          x5-video-orientation="portrait"
+          preload="metadata"
+          style="display:none;"
+        ></video>
+      </div>
+
+      <!-- 照片轮播区 -->
+      <div class="panel-gallery">
+        <p class="gallery-label">📸 照片回忆</p>
+        <div class="swiper photo-swiper" id="photo-swiper">
+          <div class="swiper-wrapper" id="swiper-wrapper"></div>
+        </div>
+        <div class="swiper-scrollbar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 面板遮罩（点击关闭） ===== -->
+  <div id="panel-overlay" class="panel-overlay"></div>
+
+  <!-- ===== 全屏 Lightbox ===== -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="关闭">✕</button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+    <div class="swiper lightbox-swiper" id="lightbox-swiper">
+      <div class="swiper-wrapper" id="lightbox-wrapper"></div>
+    </div>
+    <div class="lightbox-pagination"></div>
+  </div>
+
+  <!-- ===== JavaScript ===== -->
+  <!-- 音频元素（JS 创建） -->
+  <audio id="bgm" preload="none" loop></audio>
+
+  <!-- Leaflet JS（BootCDN 国内源） -->
+  <script src="https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <!-- Swiper JS -->
+  <script src="https://cdn.bootcdn.net/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+
+  <!-- 配置文件 -->
+  <script src="config.js"></script>
+  <!-- 模块脚本 -->
+  <script src="js/video.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/markers.js"></script>
+  <script src="js/panel.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
